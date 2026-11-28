@@ -1,5 +1,6 @@
 import GithubSlugger from 'github-slugger';
 import MarkdownIt from 'markdown-it';
+import { parseNoteLink } from './note-links.js';
 
 const markdown = new MarkdownIt({ html: false, linkify: true });
 const shortNumber = /^[+\-−]?\d{1,4}(?:[.,]\d{1,3})? ?%?$/;
@@ -8,7 +9,7 @@ function canOpenLink(href) {
   return href?.startsWith('#') || /^https?:\/\//i.test(href ?? '');
 }
 
-markdown.core.ruler.push('notebook', ({ tokens }) => {
+markdown.core.ruler.push('notebook', ({ tokens, env }) => {
   const slugger = new GithubSlugger();
   for (const [index, token] of tokens.entries()) {
     if (token.type === 'heading_open') {
@@ -29,6 +30,12 @@ markdown.core.ruler.push('notebook', ({ tokens }) => {
         }
       }
       if (child.type === 'link_open') {
+        const href = child.attrGet('href') ?? '';
+        if (parseNoteLink(href)) {
+          child.attrSet('href', '#');
+          child.attrSet('data-note-link', href);
+          child.attrSet('title', env.noteLinkTitle ?? 'Show path in Files');
+        }
         linkTag = canOpenLink(child.attrGet('href')) ? 'a' : 'span';
         child.tag = linkTag;
         if (linkTag === 'span') child.attrs = null;
@@ -49,4 +56,4 @@ markdown.renderer.rules.th_open = (tokens, index, options, env, renderer) => {
   return renderer.renderToken(tokens, index, options);
 };
 
-export const renderMarkdown = source => markdown.render(source);
+export const renderMarkdown = (source, noteLinkTitle) => markdown.render(source, { noteLinkTitle });

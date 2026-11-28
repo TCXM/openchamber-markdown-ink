@@ -1,6 +1,6 @@
 {
   "name": "openchamber-markdown-ink",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A notebook-style Markdown preview for OpenChamber.",
@@ -18,20 +18,30 @@
   },
   "openchamber": {
     "apiVersion": 1,
-    "engines": { "openchamber": ">=2.8.1" },
+    "engines": {
+      "openchamber": ">=2.8.1"
+    },
     "contributes": {
       "panel": {
         "id": "notebook",
         "name": "Markdown Ink",
-        "icon": "panel/notebook.svg"
+        "icon": "panel/notebook.svg",
+        "entry": "panel/library.html",
+        "mobile": true
       },
       "fileEditors": [
         {
           "id": "notebook-reader",
           "title": "Markdown Ink",
-          "match": ["*.md", "*.markdown"],
+          "match": [
+            "*.md",
+            "*.markdown"
+          ],
           "entry": "panel/index.html"
         }
+      ],
+      "capabilities": [
+        "files"
       ]
     }
   }

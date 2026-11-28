@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { renderMarkdown } from '../src/markdown.js';
+import { parseNoteLink, resolveNotePath } from '../src/note-links.js';
 
 test('standard Markdown and duplicate heading anchors render in the reading view', () => {
   const html = renderMarkdown('# 阅读 Notes\n\n## Methods\n\n## Methods\n\n[Jump](#methods-1)\n\n> **Key.**');
@@ -11,11 +12,22 @@ test('standard Markdown and duplicate heading anchors render in the reading view
 });
 
 test('unsupported file and image links do not trigger browser requests', () => {
-  const html = renderMarkdown('[**Sibling**](other.md) [Paper](https://example.org) ![Sketch](drawing.png)\n\n<script>alert(1)</script>');
+  const html = renderMarkdown('[**Sibling**](other.txt) [Paper](https://example.org) ![Sketch](drawing.png)\n\n<script>alert(1)</script>');
   assert.match(html, /<span><strong>Sibling<\/strong><\/span>/);
   assert.match(html, /<a href="https:\/\/example.org">Paper<\/a>/);
   assert.match(html, /Sketch/);
-  assert.doesNotMatch(html, /<img|<script|href="other\.md"/);
+  assert.doesNotMatch(html, /<img|<script|href="other\.txt"/);
+});
+
+test('relative Markdown links use project paths and preserve encoded chapter targets', () => {
+  const href = '../papers/%E7%AC%94%E8%AE%B0%20A.md#%E6%96%B9%E6%B3%95';
+  assert.match(renderMarkdown(`[Paper](${href})`), /href="#" data-note-link="\.\.\/papers\/%E7%AC%94/);
+  const { segments, fragment } = parseNoteLink(href);
+  assert.equal(resolveNotePath('research/notes/Topic.md', segments), 'research/papers/笔记 A.md');
+  assert.equal(fragment, '方法');
+  assert.equal(resolveNotePath('Topic.md', segments), null);
+  assert.equal(parseNoteLink('https://example.org/paper.md'), null);
+  assert.equal(parseNoteLink('papers%2Fsecret.md'), null);
 });
 
 test('framed tables preserve column headers and Markdown alignment', () => {

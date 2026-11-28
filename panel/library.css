@@ -1,0 +1,142 @@
+.library-shell {
+  display: grid;
+  grid-template-columns: minmax(11rem, min(31%, 18rem)) minmax(0, 1fr);
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+
+.library-sidebar, .library-note-toolbar, #library-status {
+  font: 0.84rem/1.4 var(--oc-font, system-ui);
+}
+
+.library-sidebar {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100vh;
+  overflow: auto;
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+}
+
+.library-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem;
+  background: var(--surface);
+}
+
+.library-toolbar strong { flex: 1; }
+.library-shell button, .library-icon {
+  color: inherit;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.library-shell button:hover, .library-icon:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.library-shell button:disabled { cursor: default; opacity: 0.55; }
+.library-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  list-style: none;
+}
+.library-icon::-webkit-details-marker { display: none; }
+.library-icon svg {
+  width: 1.05rem;
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+#library-settings { position: relative; }
+.library-settings-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  width: 9.6rem;
+  padding: 0.45rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--sheet-radius);
+  box-shadow: 0 0.15rem 0.65rem #0002;
+}
+.library-settings-menu label { display: block; padding: 0.35rem; }
+.library-settings-menu button { text-align: start; padding: 0.35rem; width: 100%; }
+.library-root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.35rem 0.55rem;
+  color: var(--note-ink);
+  overflow-wrap: anywhere;
+}
+#library-choose { padding: 0.35rem; border: 1px solid var(--line); flex-shrink: 0; }
+#library-browser { padding: 0 0.35rem 0.7rem; }
+#library-browser ul { list-style: none; margin: 0; padding: 0; }
+#library-browser li > ul { margin-inline-start: 0.62rem; padding-inline-start: 0.38rem; border-inline-start: 1px solid var(--line); }
+
+.library-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  width: 100%;
+  min-height: 1.9rem;
+  padding: 0.3rem 0.4rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.library-row[aria-current] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--circle-ink) 16%, var(--surface));
+}
+.library-row svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transform: translateY(0.13em);
+}
+.library-row[aria-expanded="true"] .library-chevron { rotate: 90deg; }
+.library-row:not([aria-expanded]) .library-chevron { visibility: hidden; }
+.library-tree-message { padding: 0.35rem; color: var(--note-ink); }
+
+.library-reader {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 54rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.9rem, 4vw, 2.25rem) 3rem;
+  overflow-wrap: anywhere;
+}
+.library-note-toolbar { display: flex; align-items: baseline; gap: 0.4rem; color: var(--note-ink); }
+.library-note-toolbar button { min-width: 1.8rem; min-height: 1.8rem; }
+#library-location { margin: 0 0 0.65rem; font-size: 0.78rem; }
+#library-status { color: var(--note-ink); }
+#library-status:empty { display: none; }
+.library-shell [hidden] { display: none; }
+.library-shell.tree-collapsed { grid-template-columns: 2.9rem minmax(0, 1fr); }
+.library-shell.tree-collapsed .library-toolbar strong,
+.library-shell.tree-collapsed #library-settings { display: none; }
+
+@media (max-width: 38rem) {
+  .library-shell, .library-shell.tree-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .library-sidebar { z-index: 2; height: auto; overflow: visible; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+  #library-browser { max-height: 36vh; overflow: auto; }
+  .library-reader article :is(h1, h2, h3, h4, h5, h6), .library-reader article { scroll-margin-top: 3.4rem; }
+  .library-row { min-height: 2.4rem; }
+  .library-shell.tree-collapsed .library-toolbar strong,
+  .library-shell.tree-collapsed #library-settings { display: revert; }
+}
