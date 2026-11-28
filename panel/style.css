@@ -131,3 +131,15 @@ article pre { overflow: auto; padding: 0.8rem; background: var(--surface); }
 .table-sheet :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--table-grid); }
 .table-sheet th { background: var(--table-heading); border-block-end: 1px solid var(--table-rule); }
 .table-sheet tbody tr + tr td { border-block-start: 1px solid var(--table-grid); }
+
+#cite-selection {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--sheet-radius);
+  position: fixed;
+  z-index: 1;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}

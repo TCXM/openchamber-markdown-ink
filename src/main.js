@@ -1,10 +1,12 @@
 import { connectHost } from '@openchamber/sdk';
 import { applyHostReady } from '@openchamber/sdk/ui';
 import { renderMarkdown } from './markdown.js';
+import { setupSelectionComment } from './selection-comment.js';
 
 const host = connectHost();
 const note = document.querySelector('#note');
 const status = document.querySelector('#status');
+const selectionComment = setupSelectionComment(note, host);
 let source = null;
 
 host.onReady(context => {
@@ -18,6 +20,7 @@ host.onFileOpen(file => {
   }
 
   source = file.content;
+  selectionComment.setFile(file.path);
   note.innerHTML = renderMarkdown(source);
   note.hidden = false;
   status.hidden = true;

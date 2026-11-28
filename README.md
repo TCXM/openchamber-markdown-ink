@@ -26,4 +26,6 @@ For local development, install the built folder from **Settings → Extensions**
 
 Open any Markdown file in **Files**. The host sends only that file's text to the extension. Use **Source** to edit the original file. If multiple extensions claim Markdown, OpenChamber uses its first enabled, approved match. Disable Markdown Ink to return to the native Markdown preview.
 
+Select text and click **Cite** near the end of the selection. The file path and quoted text are appended to the chat draft, where you can type your question before sending.
+
 The preview supports standard Markdown, tables, code blocks, in-page anchors, and external HTTP links. HTML is displayed as text; images show their alt text, and relative file links are displayed as text because the file-editor SDK does not expose a way to open neighboring files. The page background follows OpenChamber. Text and links use neutral colors for light or dark mode, emphasis stays yellow, and ordinary Markdown blockquotes (`>`) render as muted sticky notes.
