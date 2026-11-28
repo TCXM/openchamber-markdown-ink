@@ -1,0 +1,38 @@
+{
+  "name": "openchamber-notebook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A notebook-style Markdown preview for OpenChamber.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.8.1",
+    "github-slugger": "2.0.0",
+    "markdown-it": "15.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": { "openchamber": ">=2.8.1" },
+    "contributes": {
+      "panel": {
+        "id": "notebook",
+        "name": "Notebook",
+        "icon": "panel/notebook.svg"
+      },
+      "fileEditors": [
+        {
+          "id": "notebook-reader",
+          "title": "Notebook",
+          "match": ["*.md", "*.markdown"],
+          "entry": "panel/index.html"
+        }
+      ]
+    }
+  }
+}

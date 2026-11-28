@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light dark;
+  --sheet-radius: 0.38rem;
+  --paper: var(--oc-bg, Canvas);
+  --surface: var(--oc-muted-surface, Canvas);
+  --ink: #272727;
+  --note-ink: #575757;
+  --line: var(--oc-border, GrayText);
+  --marker: #f2d981;
+  /* Muted blue ink, inspired by Flexoki's paper-and-ink palette. */
+  --circle-ink: #3b5975;
+  --note-paper: color-mix(in srgb, var(--paper) 88%, var(--marker));
+  --table-paper: color-mix(in srgb, var(--paper) 96%, var(--ink));
+  --table-heading: color-mix(in srgb, var(--table-paper) 95%, var(--ink));
+  --table-rule: color-mix(in srgb, var(--table-paper) 75%, var(--ink));
+  --table-grid: color-mix(in srgb, var(--table-paper) 89%, var(--ink));
+}
+
+:root[data-oc-theme="dark"] {
+  --ink: #eeeeee;
+  --note-ink: #bfbfbf;
+  --circle-ink: #8ab3d0;
+  --note-paper: color-mix(in srgb, var(--paper) 93%, var(--marker));
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 54rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.4rem) clamp(1rem, 4.5vw, 2rem) 3rem;
+  font: 1.0625rem/1.72 Georgia, "Noto Serif CJK SC", "Songti SC", serif;
+  overflow-wrap: anywhere;
+}
+
+article > :first-child { margin-top: 0; }
+article :is(h1, h2, h3, h4, h5, h6) { line-height: 1.22; scroll-margin-top: 1rem; }
+article h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); letter-spacing: -0.025em; }
+article h2 { margin-top: 1.6em; }
+article a {
+  color: inherit;
+  text-decoration-color: var(--note-ink);
+  text-underline-offset: 0.15em;
+}
+
+article blockquote {
+  color: var(--note-ink);
+}
+
+article > blockquote {
+  margin: 1.65em 0 1.35em;
+  padding: 0.85em 1em 0.75em;
+  border: 1px solid color-mix(in srgb, var(--note-paper) 72%, var(--note-ink));
+  border-radius: var(--sheet-radius);
+  background: var(--note-paper);
+}
+
+article > blockquote > :first-child { margin-top: 0; }
+article > blockquote > :last-child { margin-bottom: 0; }
+article blockquote blockquote {
+  margin: 0.65em 0;
+  padding-inline-start: 0.75em;
+  border-inline-start: 2px solid var(--line);
+}
+
+article strong {
+  background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%);
+}
+[data-oc-theme="dark"] article strong {
+  background: none;
+  text-decoration: underline var(--marker) 0.13em;
+  text-underline-offset: 0.2em;
+}
+
+article strong.circled-number {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.24em;
+  background: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.circled-number::after {
+  position: absolute;
+  inset: 0.08em 0 0.06em;
+  border: max(2px, 0.12em) solid var(--circle-ink);
+  border-block-start-width: max(1.5px, 0.09em);
+  border-radius: 53% 47% 51% 49% / 47% 55% 45% 53%;
+  transform: rotate(-7deg);
+  content: "";
+  pointer-events: none;
+}
+
+article pre { overflow: auto; padding: 0.8rem; background: var(--surface); }
+
+.table-sheet {
+  margin-block: 1.45em;
+  overflow-x: auto;
+  border: 1px solid var(--table-rule);
+  border-radius: var(--sheet-radius);
+  background: var(--table-paper);
+}
+
+.table-sheet:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.table-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-sheet :is(th, td) {
+  min-inline-size: 7ch;
+  padding: 0.58em clamp(0.55em, 2vw, 0.9em);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+
+.table-sheet :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--table-grid); }
+.table-sheet th { background: var(--table-heading); border-block-end: 1px solid var(--table-rule); }
+.table-sheet tbody tr + tr td { border-block-start: 1px solid var(--table-grid); }
